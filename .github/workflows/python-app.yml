@@ -30,7 +30,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install flake8 pytest
         if [ -f requirements.txt ]; then
-          sed '/^pywin32==/d' requirements.txt > "$RUNNER_TEMP/requirements-linux.txt"
+          grep -v '^pywin32' requirements.txt > "$RUNNER_TEMP/requirements-linux.txt" || true
           pip install -r "$RUNNER_TEMP/requirements-linux.txt"
         fi
     - name: Lint with flake8
